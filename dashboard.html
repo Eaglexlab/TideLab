@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>TideLab dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Golos Text',system-ui,sans-serif;background:#0a1226 url(assets/background.jpg) center/cover fixed;color:#fff;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:32px 16px}
+h1{margin:0 0 4px;font-size:30px;font-weight:800}h1 b{color:#80e5fb}
+.sub{opacity:.75;margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.k,.p{background:rgba(5,11,26,.78);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px}
+.k small{display:block;opacity:.8}.k b{font-size:40px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.p h2{font-size:16px;margin:0 0 12px}
+.r{display:grid;grid-template-columns:minmax(80px,38%) 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15)}.bar i{display:block;height:8px;border-radius:4px;background:#80e5fb}
+.r em{font-style:normal;text-align:right}
+#msg{margin:12px 0;color:#ffb4b4}
+button{background:#6c677b;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer}
+.p label{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}
+.p textarea{width:100%;border:1px solid #000;border-radius:8px;background:#758da5;color:#fff;padding:8px 10px;font:inherit;font-size:14px;resize:vertical}
+.p input{width:100%;height:38px;border:1px solid #000;border-radius:8px;background:#758da5;color:#fff;padding:0 10px;font:inherit;font-size:14px}
+.p input::placeholder{color:#e3e9ef}
+#lmsg{margin-top:10px;min-height:1em;font-size:14px}
+</style></head><body><main>
+<h1>Tide <b>Lab</b> dashboard</h1><p class="sub">Private view. Keep this page and your key to yourself.</p>
+<div id="msg"></div><button id="re">Refresh</button>
+<div class="kpis" style="margin-top:16px"><div class="k"><small>Forms filled</small><b id="forms">-</b></div><div class="k"><small>Downloads</small><b id="downloads">-</b></div><div class="k"><small>Reposts</small><b id="reposts">-</b></div></div>
+<div class="grid"><div class="p"><h2>Users by country</h2><div id="countries"></div></div><div class="p"><h2>Users by company</h2><div id="companies"></div></div><div class="p"><h2>How they heard about TideLab</h2><div id="sources"></div></div></div>
+<div class="p" style="margin-top:14px"><h2>Links and video (used on the site)</h2>
+<label for="l-repost">LinkedIn post URL</label><input id="l-repost" type="text" placeholder="https://www.linkedin.com/...">
+<label for="l-dl">Download URL</label><input id="l-dl" type="text" placeholder="https://...">
+<label for="l-video">Demo video URL (YouTube, Vimeo, Google Drive or .mp4)</label><input id="l-video" type="text" placeholder="https://www.youtube.com/watch?v=...">
+<label for="l-list">Tutorials playlist URL (opens all tutorials on YouTube)</label><input id="l-list" type="text" placeholder="https://www.youtube.com/playlist?list=...">
+<label for="l-tut">Module tutorials: one YouTube link per line, in this order: Project, Import, Cleaning, Reduction, QC, Export, Harmonic, Report</label><textarea id="l-tut" rows="8" placeholder="https://www.youtube.com/watch?v=...&#10;(leave a line empty to skip that module)"></textarea>
+<h2 style="margin-top:18px">Contact details (shown in the site Contact section)</h2>
+<label for="c-email">Email (leave empty to hide the card)</label><input id="c-email" type="text" placeholder="name@company.com">
+<label for="c-phone">Phone (leave empty to hide the card)</label><input id="c-phone" type="text" placeholder="+971 55 000 0000">
+<label for="c-li">LinkedIn link (leave empty to hide the card)</label><input id="c-li" type="text" placeholder="https://www.linkedin.com/in/...">
+<label for="c-lil">Text shown on the LinkedIn card</label><input id="c-lil" type="text" placeholder="Connect on LinkedIn">
+<p style="font-size:12px;opacity:.7;margin:8px 0 12px">Leave a box empty to keep that button on "Coming soon". Links must start with https://</p>
+<button id="lsave">Save links</button><div id="lmsg" role="status"></div></div>
+</main><script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwL_Ol3WtlJGfjKEKN4rX3nRtUa1mXmqC9JO2lPVhtzeRI_E44AkQGrHvf5oBiaLbjwOA/exec";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function list(id,o){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,12),m=e.length?e[0][1]:1;
+ $(id).innerHTML=e.length?e.map(([k,v])=>`<div class="r"><span title="${esc(k)}">${esc(k)}</span><div class="bar"><i style="width:${v/m*100}%"></i></div><em>${v}</em></div>`).join(""):"No data yet";}
+async function load(){
+ let key=sessionStorage.getItem("k")||prompt("Dashboard key");if(!key)return;
+ $("msg").textContent="Loading...";
+ try{const d=await (await fetch(ENDPOINT+"?key="+encodeURIComponent(key))).json();
+  if(d.error){sessionStorage.removeItem("k");$("msg").textContent="Wrong key. Press Refresh and try again.";return}
+  sessionStorage.setItem("k",key);$("msg").textContent="";
+  ["forms","downloads","reposts"].forEach(k=>$(k).textContent=d[k]);
+  list("countries",d.countries);list("companies",d.companies);list("sources",d.sources);$("l-repost").value=(d.links&&d.links.repost)||"";$("l-dl").value=(d.links&&d.links.download)||"";$("l-video").value=(d.links&&d.links.video)||"";$("l-list").value=(d.links&&d.links.playlist)||"";$("l-tut").value=((d.links&&d.links.tutorials)||[]).join("\n").replace(/\n+$/,"");{const k=(d.links&&d.links.contact)||{email:"eagle.x.lab@gmail.com",phone:"+971 55 867 9454",linkedin:"https://www.linkedin.com/in/muhammad-saeed-khallaf/",linkedinLabel:"Muhammad Saeed Khallaf"};$("c-email").value=k.email||"";$("c-phone").value=k.phone||"";$("c-li").value=k.linkedin||"";$("c-lil").value=k.linkedinLabel||""}}
+ catch(e){$("msg").textContent="Could not load data. Check the script URL and deployment access."}}
+$("lsave").onclick=async()=>{
+ const key=sessionStorage.getItem("k"),m=$("lmsg"),H=/^https:\/\/\S+$/i;
+ const r=$("l-repost").value.trim(),dl=$("l-dl").value.trim(),vd=$("l-video").value.trim(),pl=$("l-list").value.trim();
+ const tut=$("l-tut").value.split(/\r?\n/).map(x=>x.trim()).slice(0,8);while(tut.length<8)tut.push("");
+ const ct2={email:$("c-email").value.trim(),phone:$("c-phone").value.trim(),linkedin:$("c-li").value.trim(),linkedinLabel:$("c-lil").value.trim()};
+ if(!key){m.textContent="Press Refresh and enter the key first.";return}
+ if((ct2.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct2.email))||(ct2.phone&&!/^[+0-9()\-\s]{5,30}$/.test(ct2.phone))||(ct2.linkedin&&!H.test(ct2.linkedin))){m.style.color="#ffb4b4";m.textContent="Check the contact details: valid email, phone with digits only, and a LinkedIn link starting with https://";return}
+ if([r,dl,vd,pl].concat(tut).some(x=>x&&!H.test(x))){m.style.color="#ffb4b4";m.textContent="Every link must start with https:// and contain no spaces.";return}
+ m.style.color="#fff";m.textContent="Saving...";
+ try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"setlinks",key:key,repost:r,download:dl,video:vd,playlist:pl,tutorials:tut,contact:ct2})});
+  await new Promise(s=>setTimeout(s,1500));
+  const c=await (await fetch(ENDPOINT+"?links=1&t="+Date.now())).json();
+  const ct=(c.tutorials||[]).slice(0,8);while(ct.length<8)ct.push("");
+  if((c.repost||"")===r&&(c.download||"")===dl&&(c.video||"")===vd&&(c.playlist||"")===pl&&JSON.stringify(ct)===JSON.stringify(tut)&&JSON.stringify(c.contact||null)===JSON.stringify(ct2)){m.style.color="#80e5fb";m.textContent="Saved. The site now uses these links."}
+  else{m.style.color="#ffb4b4";m.textContent="Not saved. Check the Script has the latest version deployed and the key is right."}
+ }catch(e){m.style.color="#ffb4b4";m.textContent="Could not reach the server."}};
+$("re").onclick=load;load();
+</script></body></html>

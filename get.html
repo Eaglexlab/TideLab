@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get TideLab</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#03101B;--navy:#071E2F;--panel:#0B2538;--line:#153A52;--cyan:#2EE6F6;--cyan-d:#12B8C8;--foam:#EAF7FB;--mist:#9CBCC9;--sun:#F5C77E;
+  --head:'Sora',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(rgba(3,16,27,.35),rgba(3,16,27,.55)),var(--abyss) url(assets/background.jpg) center/cover fixed no-repeat;color:var(--foam);font:400 1.0625rem/1.7 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+header{border-bottom:1px solid rgba(21,58,82,.7);background:rgba(3,16,27,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header .in{max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--head);color:#fff;text-decoration:none}
+.logo svg{width:1.75rem;height:1.75rem}
+.logo b{color:var(--cyan);font-weight:700;text-shadow:0 0 16px rgba(46,230,246,.5)}
+.back{color:var(--mist);text-decoration:none;font-size:.95rem}.back:hover{color:#fff}
+main{max-width:40rem;margin-left:max(1rem,calc(50% - 29rem));margin-right:1rem;padding:3.5rem 0 4rem}
+h1{font:700 clamp(1.9rem,4vw,2.5rem)/1.12 var(--head);letter-spacing:-.02em}
+h1 small{font:500 .9rem var(--body);color:var(--mist);margin-left:.4rem;letter-spacing:0}
+.dev{color:var(--mist);font-size:.92rem;margin:.5rem 0 2rem}
+.dev b{color:#fff}
+label.q,.q{display:block;font:600 .95rem var(--head);margin:1.3rem 0 .4rem}
+input[type=text],input[type=email],input[type=number]{width:100%;padding:.85rem 1rem;border-radius:.45rem;border:1px solid #3b7fa0;background:rgba(7,30,47,.88);color:#fff;font:inherit}
+input::placeholder{color:#9CBCC9}
+input:focus{border-color:var(--cyan-d)}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.6rem;border:2px solid transparent;background:rgba(255,255,255,.92);border-radius:.45rem;padding:.45rem .9rem .45rem .5rem;cursor:pointer;font-size:.97rem;color:#0b1b29}
+.chip i{font-style:normal;width:1.4rem;height:1.4rem;border-radius:.3rem;display:grid;place-items:center;background:#cfd8df;font:600 .72rem var(--head);color:#27404f}
+.chip input{position:absolute;opacity:0}
+.chip:has(input:checked){background:var(--cyan);color:var(--abyss);border-color:#fff;font-weight:600}
+.chip:has(input:checked) i{background:var(--abyss);color:var(--cyan)}
+.chip:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+#other{display:none;margin-top:.6rem}
+.btn{display:inline-block;background:var(--cyan);color:var(--abyss);font:600 1rem var(--head);padding:.9rem 1.8rem;border:0;border-radius:.45rem;text-decoration:none;cursor:pointer;box-shadow:0 0 30px rgba(46,230,246,.28);margin-top:1.8rem}
+.btn:hover{background:#79f1fa}.btn:disabled{opacity:.6;cursor:default}
+#err{color:var(--sun);margin-top:.9rem;min-height:1.2rem;font-size:.95rem}
+
+#thanks{display:none;max-width:56rem;margin:0 auto;padding:4rem 1.5rem;text-align:center}
+#thanks h2{font:700 clamp(1.8rem,4vw,2.4rem)/1.15 var(--head);letter-spacing:-.02em;margin-bottom:.8rem}
+#thanks p.t{color:#eaf7fb;text-shadow:0 1px 8px rgba(0,0,0,.8);max-width:34rem;margin:0 auto 2.2rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;text-align:center}
+.card{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1.8rem 1.2rem;border:2px solid #fff;border-radius:1rem;background:rgba(3,16,27,.72);color:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.card:hover{border-color:var(--cyan);background:rgba(3,16,27,.88);box-shadow:0 0 34px rgba(46,230,246,.25)}
+.card .ic{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);margin-bottom:.5rem}
+.card .ic svg{width:1.7rem;height:1.7rem;stroke:#0b1b29;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card strong{font:600 1.15rem var(--head)}
+.card span{font-size:.92rem;color:#d4e6ee}
+.card.off{border-style:dashed;border-color:rgba(255,255,255,.6);cursor:not-allowed;pointer-events:none}
+.card.off .ic{opacity:.7}.card.off span{color:var(--sun)}
+
+@media (max-width:40rem){.cards{grid-template-columns:1fr}}
+.logo img{width:2rem;height:2rem;border-radius:50%;display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="logo" href="index.html" aria-label="TideLab home">
+      <img src="assets/logo.png" width="32" height="32" alt="" aria-hidden="true">
+      <span>Tide<b>Lab</b></span>
+    </a>
+    <a class="back" href="index.html">&larr; Back to site</a>
+  </div>
+</header>
+
+<main id="formpage">
+  <h1>Get Tide<span style="color:var(--cyan)">Lab</span> <small>V 1.0.1</small></h1>
+  <p class="dev">Developed by <b>EagleXLab</b></p>
+  <form id="f" novalidate>
+    <label class="q" for="name">Full name</label><input id="name" type="text" placeholder="Your full name" required autocomplete="name">
+    <label class="q" for="nat">Nationality</label><input id="nat" type="text" list="countries" placeholder="Select or type your nationality" required>
+    <label class="q" for="email">Email address</label><input id="email" type="email" placeholder="name@company.com" required autocomplete="email">
+    <label class="q" for="company">Company name</label><input id="company" type="text" placeholder="Your company" required autocomplete="organization">
+    <label class="q" for="country">Country of residence</label><input id="country" type="text" list="countries" placeholder="Select or type your country">
+    <div class="q" id="srcq">How did you hear about TideLab?</div>
+    <div class="chips" role="radiogroup" aria-labelledby="srcq">
+      <label class="chip"><input type="radio" name="src" value="LinkedIn" required><i>A</i>LinkedIn</label>
+      <label class="chip"><input type="radio" name="src" value="Friend or colleague"><i>B</i>Friend or colleague</label>
+      <label class="chip"><input type="radio" name="src" value="Search engine"><i>C</i>Search engine</label>
+      <label class="chip"><input type="radio" name="src" value="Other"><i>D</i>Other</label>
+    </div>
+    <input id="other" type="text" placeholder="Tell us where you heard about it">
+    <label class="q" for="price">What is your expected price for the software? (USD)</label>
+    <input id="price" type="number" min="0" step="any" placeholder="e.g. 1000" required>
+    <button class="btn" id="send" type="submit">Submit &rarr;</button>
+    <div id="err" role="alert"></div>
+  </form>
+  <datalist id="countries"></datalist>
+</main>
+
+<section id="thanks">
+  <h2>Welcome to TideLab!</h2>
+  <p class="t">Thank you for your interest. Your submission has been received successfully. You can now download TideLab and share it with your colleagues.</p>
+  <div class="cards">
+    <a class="card off" id="repost" target="_blank" rel="noopener" aria-disabled="true">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg></div>
+      <strong>Repost on LinkedIn</strong><span id="repost-s">Coming soon</span>
+    </a>
+    <a class="card off" id="dl" target="_blank" rel="noopener" aria-disabled="true">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div>
+      <strong>Download the Software</strong><span id="dl-s">Coming soon</span>
+    </a>
+  </div>
+</section>
+
+<script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwL_Ol3WtlJGfjKEKN4rX3nRtUa1mXmqC9JO2lPVhtzeRI_E44AkQGrHvf5oBiaLbjwOA/exec";
+const C="Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo (Republic)|Congo (Democratic Republic)|Costa Rica|Côte d'Ivoire|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|São Tomé and Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe";
+const $=id=>document.getElementById(id);
+$("countries").innerHTML=C.split("|").map(c=>`<option value="${c}">`).join("");
+document.querySelectorAll('input[name=src]').forEach(r=>r.onchange=()=>{$("other").style.display=r.value==="Other"?"block":"none"});
+
+const post=o=>fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});
+
+/* the two buttons stay disabled until their links are set in the dashboard */
+function setCard(id,sid,url,ready){
+  const a=$(id);
+  if(url){a.href=url;a.classList.remove("off");a.removeAttribute("aria-disabled");$(sid).textContent=ready}
+  else{a.removeAttribute("href");a.classList.add("off");a.setAttribute("aria-disabled","true");$(sid).textContent="Coming soon"}
+}
+function loadLinks(){
+  return fetch(ENDPOINT+"?links=1").then(r=>r.json()).then(d=>{
+    setCard("repost","repost-s",d.repost,"Repost the original LinkedIn post");
+    setCard("dl","dl-s",d.download,"Download TideLab directly");
+  }).catch(()=>{});
+}
+loadLinks();
+
+let UID="";
+$("repost").onclick=e=>{if($("repost").classList.contains("off")){e.preventDefault();return}post({type:"repost",id:UID}).catch(()=>{})};
+$("dl").onclick=e=>{if($("dl").classList.contains("off")){e.preventDefault();return}post({type:"download",id:UID}).catch(()=>{})};
+
+$("f").onsubmit=async e=>{
+  e.preventDefault();$("err").textContent="";
+  if(!$("f").checkValidity()){$("f").reportValidity();return}
+  const s=document.querySelector('input[name=src]:checked').value;
+  const src=s==="Other"&&$("other").value.trim()?"Other: "+$("other").value.trim():s;
+  const b=$("send");b.disabled=true;
+  UID=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  try{
+    await post({type:"submit",id:UID,name:$("name").value.trim(),nationality:$("nat").value.trim(),email:$("email").value.trim(),company:$("company").value.trim(),country:$("country").value.trim(),source:src,price:$("price").value});
+    await loadLinks();
+    $("formpage").style.display="none";$("thanks").style.display="block";window.scrollTo(0,0);
+  }catch(x){
+    b.disabled=false;$("err").textContent="Could not send your form. Check your connection and try again.";
+  }
+};
+</script>
+</body>
+</html>
