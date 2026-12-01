@@ -120,7 +120,7 @@ const $=id=>document.getElementById(id);
 $("countries").innerHTML=C.split("|").map(c=>`<option value="${c}">`).join("");
 document.querySelectorAll('input[name=src]').forEach(r=>r.onchange=()=>{$("other").style.display=r.value==="Other"?"block":"none"});
 
-const post=o=>fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});
+const post=o=>fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});
 
 /* the two buttons stay disabled until their links are set in the dashboard */
 function setCard(id,sid,url,ready){
@@ -142,9 +142,10 @@ function loadLinks(){
 }
 loadLinks();
 
-let UID="";
-$("repost").onclick=e=>{if($("repost").classList.contains("off")){e.preventDefault();return}post({type:"repost",id:UID}).catch(()=>{})};
-$("dl").onclick=e=>{if($("dl").classList.contains("off")){e.preventDefault();return}post({type:"download",id:UID}).catch(()=>{})};
+let UID="",SUBMITTED=Promise.resolve();
+const sendWithRetry=(o,n)=>post(o).catch(()=>n>1?new Promise(r=>setTimeout(r,2500)).then(()=>sendWithRetry(o,n-1)):undefined);
+$("repost").onclick=e=>{if($("repost").classList.contains("off")){e.preventDefault();return}SUBMITTED.then(()=>post({type:"repost",id:UID})).catch(()=>{})};
+$("dl").onclick=e=>{if($("dl").classList.contains("off")){e.preventDefault();return}SUBMITTED.then(()=>post({type:"download",id:UID})).catch(()=>{})};
 
 $("f").onsubmit=async e=>{
   e.preventDefault();$("err").textContent="";
@@ -153,13 +154,11 @@ $("f").onsubmit=async e=>{
   const src=s==="Other"&&$("other").value.trim()?"Other: "+$("other").value.trim():s;
   const b=$("send");b.disabled=true;
   UID=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  try{
-    await post({type:"submit",id:UID,name:$("name").value.trim(),nationality:$("nat").value.trim(),email:$("email").value.trim(),company:$("company").value.trim(),country:$("country").value.trim(),source:src,price:$("price").value});
-    await loadLinks();
-    $("formpage").style.display="none";$("thanks").style.display="block";window.scrollTo(0,0);
-  }catch(x){
-    b.disabled=false;$("err").textContent="Could not send your form. Check your connection and try again.";
-  }
+  const payload={type:"submit",id:UID,name:$("name").value.trim(),nationality:$("nat").value.trim(),email:$("email").value.trim(),company:$("company").value.trim(),country:$("country").value.trim(),source:src,price:$("price").value};
+  /* show the next page at once; the form is sent in the background (with retries) */
+  $("formpage").style.display="none";$("thanks").style.display="block";window.scrollTo(0,0);
+  SUBMITTED=sendWithRetry(payload,3);
+  loadLinks();
 };
 </script>
 </body>
