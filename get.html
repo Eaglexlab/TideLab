@@ -57,6 +57,8 @@ input:focus{border-color:var(--cyan-d)}
 
 @media (max-width:40rem){.cards{grid-template-columns:1fr}}
 .logo img{width:2rem;height:2rem;border-radius:50%;display:block}
+.priv{font-size:.82rem;line-height:1.5;color:#d4e6ee;margin-top:1rem;max-width:34rem;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.priv a{color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -91,6 +93,7 @@ input:focus{border-color:var(--cyan-d)}
     <input id="price" type="number" min="0" step="any" placeholder="e.g. 1000" required>
     <button class="btn" id="send" type="submit">Submit &rarr;</button>
     <div id="err" role="alert"></div>
+    <p class="priv">Your details are stored by EagleXLab to provide TideLab and to contact you about it. To ask for them to be removed, <a href="index.html#contact">contact us</a>.</p>
   </form>
   <datalist id="countries"></datalist>
 </main>
@@ -125,10 +128,16 @@ function setCard(id,sid,url,ready){
   if(url){a.href=url;a.classList.remove("off");a.removeAttribute("aria-disabled");$(sid).textContent=ready}
   else{a.removeAttribute("href");a.classList.add("off");a.setAttribute("aria-disabled","true");$(sid).textContent="Coming soon"}
 }
+/* a normal Google Drive share link is turned into a direct-download link */
+function directLink(u){
+  u=String(u||'');
+  var m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/i)||u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/i);
+  return m?'https://drive.usercontent.google.com/download?id='+m[1]+'&export=download&confirm=t':u;
+}
 function loadLinks(){
   return fetch(ENDPOINT+"?links=1").then(r=>r.json()).then(d=>{
     setCard("repost","repost-s",d.repost,"Repost the original LinkedIn post");
-    setCard("dl","dl-s",d.download,"Download TideLab directly");
+    setCard("dl","dl-s",directLink(d.download),"Download TideLab directly");
   }).catch(()=>{});
 }
 loadLinks();
